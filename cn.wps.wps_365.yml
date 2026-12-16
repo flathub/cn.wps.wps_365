@@ -87,9 +87,9 @@ modules:
         filename: wps-office.deb
         only-arches:
           - x86_64
-        url: https://pubwps-wps365-obs.wpscdn.cn/download/Linux/29183/wps-office_12.1.2.29183.AK.preread.sw.365_807309_amd64.deb
-        sha256: 10c5107e63aa99a725eff881a7e36760df80077984a252e054db5aac71bc6cfc
-        size: 832713576
+        url: https://pubwps-wps365-obs.wpscdn.cn/download/Linux/30327/wps-office_12.1.2.30327.AK.preread.sw.365_873354_amd64.deb
+        sha256: 28d1574dd5b8536b9520a1e00f63df4099f4279da6956f04ce33480fb1c4092f
+        size: 849746852
         x-checker-data:
           type: json
           url: https://plus.wps.cn/ops/opsd/api/v1/policy?window_key=wps365_download_pc_muti
