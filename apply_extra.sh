@@ -51,6 +51,12 @@ for a in wps wpp et pdf prometheus; do
         "$desktop_file"
 done
 
+# The diagnostic tool runs directly from office6 and keeps its Utility category.
+desktop-file-edit \
+    --set-key="Exec" --set-value="/app/extra/opt/kingsoft/wps-office/office6/wpsdiagnostictool" \
+    --set-key="Icon" --set-value="${FLATPAK_ID}.diagnostictool" \
+    "export/share/applications/${FLATPAK_ID}.diagnostictool.desktop"
+
 # Edit mime XML files to adjust generic-icon names
 sed -i "s/generic-icon name=\"wps-office-/generic-icon name=\"${FLATPAK_ID}./g" "export/share/mime/packages/${FLATPAK_ID}.xml"
 
