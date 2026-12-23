@@ -54,6 +54,11 @@ if [[ "${KSO_ENABLE_FORWARD_SHIM}" == "1" ]]; then
     export LD_PRELOAD="/app/lib/wps_forward_shim.so${LD_PRELOAD:+:${LD_PRELOAD}}"
 fi
 
+# Opt-in: draw the input method preedit in the document edit area (see wps_preedit_shim.c)
+if [[ "${KSO_ENABLE_PREEDIT_SHIM}" == "1" ]]; then
+    export LD_PRELOAD="/app/lib/wps_preedit_shim.so${LD_PRELOAD:+:${LD_PRELOAD}}"
+fi
+
 if [[ "${KSO_KILL_CLOUDSVR_AFTERWARDS}" != "1" ]]; then
     exec /app/extra/usr/bin/$(basename "$0") "$@"
 else

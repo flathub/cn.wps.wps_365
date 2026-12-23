@@ -46,6 +46,8 @@ modules:
       - install -d ${FLATPAK_DEST}/lib
       - gcc -shared -fPIC -O2 -Wall -Wextra -Werror -o ${FLATPAK_DEST}/lib/wps_forward_shim.so
         wps_forward_shim.c -ldl
+      - gcc -shared -fPIC -O2 -Wall -Wextra -Werror -o ${FLATPAK_DEST}/lib/wps_preedit_shim.so
+        wps_preedit_shim.c -ldl
       - gcc -O2 -Wall -Wextra -Werror -o ${FLATPAK_DEST}/bin/wps_open_location wps_open_location.c
         $(pkg-config --cflags --libs gio-unix-2.0)
       - for fm in nautilus dolphin peony kylin-explorer dde-file-manager; do ln -s
@@ -70,6 +72,9 @@ modules:
 
       - type: file
         path: wps_forward_shim.c
+
+      - type: file
+        path: wps_preedit_shim.c
 
       - type: file
         path: wps_open_location.c
